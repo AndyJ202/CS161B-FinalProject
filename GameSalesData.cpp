@@ -1,6 +1,7 @@
 #include "GameSalesData.h"
 #include "utils.h"
 
+//loadData function reads data from the input file and puts it into an array of structs
 bool loadData(GameData list[], int &count) {
     ifstream inFile;
     inFile.open("videoGameSalesData.txt");
@@ -23,23 +24,13 @@ bool loadData(GameData list[], int &count) {
     return true;
 }
 
-void printData(GameData list[], int count) {
-    cout << "\nGame Name " << "Platform " << "Release Year " << "Total Sales" << endl;
-    for(int i = 0; i < count; i++) {
-        cout << i << ": ";
-        cout << list[i].gameName << ' ';
-        cout << list[i].gamePlatform << ' ';
-    	cout << list[i].releaseYear << ' ' << list[i].totalSales << endl;
-    }
-  cout << endl;
-}
-
+//addData function reads an addtional video game from user into the array of structs
 void addData(GameData list[], int &count) {
     if (count >= 20) {
         cout << "\nList is full!" << endl;
     }
     else {
-        cout << "Enter video game name: ";
+        cout << "\nEnter video game name: ";
         cin.getline(list[count].gameName, MAXCHAR);
         cout << "Enter video game platform: ";
         cin.getline(list[count].gamePlatform, MAXCHAR);
@@ -49,12 +40,50 @@ void addData(GameData list[], int &count) {
     }
 }
 
+//removeData function removes the struct at the given index
+void removeData(GameData list[], int &count, int index) {
+    if (count <= 0) {
+        cout << "\nList is empty!" << endl;
+    }
+    else if (index >= 0 && index <= CAP) {
+        cout << "\n" << list[index].gameName << " sucessfully removed from list." << endl;
+        for(int i = index; i < count-1; i++) {
+            list[i] = list[i + 1];
+        }
+        count--;
+    }
+}
+
+//printData function prints a chart of the struct array
+void printData(GameData list[], int count) {
+    cout << "\n" << left << setw(28) << "Game Name" << setw(11) << "Platform" << setw(7) << "Year" << "Total Sales (Millions)" << endl;
+    cout << left << setw(28) << "_________________________" << setw(11) << "________" << setw(7) << "____" << "______________________" << endl;
+    for(int i = 0; i < count; i++) {
+        cout << setw(28) << list[i].gameName;
+        cout << setw(11) << list[i].gamePlatform;
+    	cout << setw(7) << list[i].releaseYear;
+        cout << fixed << setprecision(2) << list[i].totalSales << endl;
+    }
+  cout << endl;
+}
+
+//printGameInfo function prints all info on a given video game from given index
+void printGameInfo(GameData list[], int index) {
+    if (index >= 0 && index <= CAP) {
+        cout << "\n" << left << setw(16) << "Game Name:" << list[index].gameName << endl;
+        cout << setw(16) << "Platform:" << list[index].gamePlatform << endl;
+        cout << setw(16) << "Release Year:" << list[index].releaseYear << endl;
+        cout << setw(16) << "Total Sales:" << list[index].totalSales << " million" << endl;
+    }
+}
+
+//findGame function searches for the user inputed video game name and returns the index if found
 int findGame(GameData list[], int count) {
     char tempName[MAXCHAR] {};
     int gameIndex = 0;
     bool gameFound = false;
 
-    cout << "Enter video game name: ";
+    cout << "\nEnter video game name: ";
     cin.getline(tempName, MAXCHAR);
     for(int i = 0; i < count; i++) {
     	if(strcmp(list[i].gameName, tempName) == 0) {
@@ -69,45 +98,30 @@ int findGame(GameData list[], int count) {
     return gameIndex;
 }
 
-void removeData(GameData list[], int &count, int index) {
-    if (count <= 0) {
-        cout << "\nList is empty!" << endl;
-    }
-    else if (index >= 0 && index <= CAP) {
-        cout << "\n" << list[index].gameName << " sucessfully removed from list." << endl;
-        for(int i = index; i < count-1; i++) {
-            list[i] = list[i + 1];
-        }
-        count--;
-    }
-}
-
-void printGameInfo(GameData list[], int index) {
-    if (index >= 0 && index <= CAP) {
-        cout << list[index].gameName << ' ';
-        cout << list[index].gamePlatform << ' ';
-        cout << list[index].releaseYear << ' ' << list[index].totalSales << endl;
-    }
-}
-
+//findMinMax function finds and prints the video games with the highest and lowest total sales
 void findMinMax(GameData list[], int count) {
     int maxSales = list[0].totalSales;
     int minSales = list[0].totalSales;
     int maxIndex = 0;
     int minIndex = 0;
 
-    for(int i = 1; i < count; i++) {
-    	if(list[i].totalSales > maxSales) {
-    	    maxSales = list[i].totalSales;
-    	    maxIndex= i;
-    	}
+    if (count > 0) {
+        for(int i = 1; i < count; i++) {
+        	if(list[i].totalSales > maxSales) {
+        	    maxSales = list[i].totalSales;
+        	    maxIndex= i;
+        	}
+        }
+        for(int i = 1; i < count; i++) {
+        	if(list[i].totalSales < minSales) {
+        	    minSales = list[i].totalSales;
+        	    minIndex= i;
+        	}
+        }
+        cout << "\n" << list[maxIndex].gameName << " has the most copies sold at " << list[maxIndex].totalSales << " million total sales." << endl;
+        cout << list[minIndex].gameName << " has the least copies sold at " << list[minIndex].totalSales << " million total sales." << endl;
     }
-    for(int i = 1; i < count; i++) {
-    	if(list[i].totalSales < minSales) {
-    	    minSales = list[i].totalSales;
-    	    minIndex= i;
-    	}
+    else {
+        cout << "\nList is empty!" << endl;
     }
-    cout << "\n" << list[maxIndex].gameName << " has the most copies sold at " << list[maxIndex].totalSales << " million total sales." << endl;
-    cout << list[minIndex].gameName << " has the least copies sold at " << list[minIndex].totalSales << " million total sales." << endl;
 }

@@ -17,9 +17,9 @@ struct GameData {
 
 //Function prototypes
 bool loadData(GameData list[], int &count);
-void printData(GameData list[], int count);
 void addData(GameData list[], int &count);
 void removeData(GameData list[], int &count, int index);
+void printData(GameData list[], int count);
+void printGameInfo(GameData list[], int index);
 int findGame(GameData list[], int count);
 void findMinMax(GameData list[], int count);
-void printGameInfo(GameData list[], int index);

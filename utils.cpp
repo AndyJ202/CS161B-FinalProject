@@ -1,9 +1,11 @@
 #include "utils.h"
 
+//welcome function prints welcome message
 void welcome() {
   cout << "Welcome to the Video Game Sales Analysis program." << endl;
 }
 
+//displayMenu function prints the menu options for the user
 void displayMenu() {
   cout << "\nPick an option from below:" << endl
   << "(A)DD" << endl
@@ -15,11 +17,14 @@ void displayMenu() {
   << "\n";
 }
 
+//readOption function reads menu option input from the user.
+//The switch statement in exeOption handles validation.
 void readOption(char &option) {
   cin >> option;
   cin.ignore(100, '\n');
 }
 
+//readInt function reads integers from user and does validation
 void readInt(char prompt[], int &userVal) {
   cout << prompt;
   cin >> userVal;
@@ -32,6 +37,7 @@ void readInt(char prompt[], int &userVal) {
   cin.ignore(10, '\n');
 }
 
+//readDouble function reads doubles from user and does validation
 void readDouble(char prompt[], double &userVal) {
   cout << prompt;
   cin >> userVal;
@@ -44,31 +50,27 @@ void readDouble(char prompt[], double &userVal) {
   cin.ignore(10, '\n');
 }
 
+//exeOption function executes the passed option, and does validation for option
 void exeOption(GameData list[], int &count, char option) {
   switch(tolower(option)) {
-    case 'a':
+    case 'a': //Add video game
       addData(list, count);
       break;
-        
-    case 'r':
+    case 'r': //Remove video game
+      printData(list, count);
       removeData(list, count, findGame(list, count));
       break;
-
-    case 'p':
+    case 'p': //Print chart of video game data
       printData(list, count);
       break;
-
-    case 'f':
+    case 'f': //Print info of one video game
       printGameInfo(list, findGame(list, count));
       break;
-
-    case 'm':
+    case 'm': //Print highest and lowest video game sales
       findMinMax(list, count);
       break;
-
-    case 'q':
+    case 'q': //Quit the program
       return;
-
     default:
       cout << "Invalid Option!! Please try again!!!" << endl;
   }
