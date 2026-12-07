@@ -1,0 +1,10 @@
+Name;Platform;Year;Total_Sales
+Wii Sports;Wii;2006;82.74
+Super Mario Bros.;NES;1985;40.24
+Duck Hunt;NES;1984;28.31
+Tetris;GB;1989;30.26
+Mario Kart Wii;Wii;2008;35.83
+Wii Sports Resort;Wii;2009;33
+Kinect Adventures!;X360;2010;21.82
+New Super Mario Bros. Wii;Wii;2009;28.61
+Wii Play;Wii;2006;29.01
