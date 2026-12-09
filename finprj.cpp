@@ -29,14 +29,15 @@ int main() {
   welcome();
 
   if(!loadData(list, count)) {
-    return 0;
+    cout << "File did not open! Program Exiting!!!" << endl;
   }
-  do {
-  	displayMenu();
-  	readOption(option);
-  	exeOption(list, count, option);
-  }while(option != 'q');
-
+  else {
+    do {
+      displayMenu();
+      readOption(option);
+      exeOption(list, count, option);
+    }while(option != 'q');
+  }
   cout << "\nThank you for using the Video Game Sales Analysis program!" << endl;
   return 0;
 }

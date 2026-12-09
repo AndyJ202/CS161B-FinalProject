@@ -3,25 +3,29 @@
 
 //loadData function reads data from the input file and puts it into an array of structs
 bool loadData(GameData list[], int &count) {
+    bool isFileLoaded = false;
+
     ifstream inFile;
     inFile.open("videoGameSalesData.txt");
     if(!inFile) {
-    	cout << "File did not open! Program Exiting!!!" << endl;
-    	return false;
+    	isFileLoaded = false;
     }
-    inFile.ignore(200, '\n');
-  	inFile.getline(list[count].gameName, MAXCHAR, ';');
-    while(!inFile.eof()) {
-        inFile.getline(list[count].gamePlatform, MAXCHAR, ';');
-        inFile >> list[count].releaseYear;
-        inFile.ignore(10, ';');
-        inFile >> list[count].totalSales;
-        inFile.ignore(5, '\n');
-        count++;
+    else {
+        inFile.ignore(200, '\n');
         inFile.getline(list[count].gameName, MAXCHAR, ';');
+        while(!inFile.eof()) {
+            inFile.getline(list[count].gamePlatform, MAXCHAR, ';');
+            inFile >> list[count].releaseYear;
+            inFile.ignore(10, ';');
+            inFile >> list[count].totalSales;
+            inFile.ignore(5, '\n');
+            count++;
+            inFile.getline(list[count].gameName, MAXCHAR, ';');
+        }
+        isFileLoaded = true;
     }
     inFile.close();
-    return true;
+    return isFileLoaded;
 }
 
 //addData function reads an addtional video game from user into the array of structs
@@ -80,7 +84,7 @@ void printGameInfo(GameData list[], int index) {
 //findGame function searches for the user inputed video game name and returns the index if found
 int findGame(GameData list[], int count) {
     char tempName[MAXCHAR] {};
-    int gameIndex = 0;
+    int gameIndex = -1;
     bool gameFound = false;
 
     cout << "\nEnter video game name: ";
@@ -93,7 +97,6 @@ int findGame(GameData list[], int count) {
     }
     if (gameFound == false) {
         cout << "\nVideo game could not be found." << endl;
-        return -1;
     }
     return gameIndex;
 }
